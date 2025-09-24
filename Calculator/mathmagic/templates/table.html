@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculation History</title>
+</head>
+<body>
+    <h2>Calculation History</h2>
+    <a href="{% url 'index' %}">← Back to Calculator</a>
+    <hr>
+
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Number 1</th>
+            <th>Number 2</th>
+            <th>Operation</th>
+            <th>Result</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for calc in calculations %}
+        <tr>
+            <td>{{ calc.num1 }}</td>
+            <td>{{ calc.num2 }}</td>
+            <td>{{ calc.operation }}</td>
+            <td>{{ calc.result }}</td>
+            <td>{{ calc.timestamp|date:"Y-m-d H:i:s" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
